@@ -1,0 +1,36 @@
+/* Portfolio de Mouhammad Diallo */
+html{scroll-behavior:smooth}body{margin:0}html,body{overflow-x:hidden;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}*{scrollbar-width:none}*::-webkit-scrollbar{display:none}a{color:inherit}a:hover{color:var(--accent)}.ptitle:hover{color:var(--accent)}.ptitle:focus-visible,.more:focus-visible,.xbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.more:hover{border-color:var(--accent)!important;color:var(--accent)!important}.codeframe img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.codeframe:hover img{transform:scale(1.03)}@keyframes fadeIn{from{opacity:0}}@keyframes sheet{from{opacity:0;transform:translateY(24px)}}.fiche li{margin:0 0 6px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes type{from{width:0}}@keyframes blink{50%{opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes settle{from{transform:rotateX(36deg) rotateY(-28deg) translateZ(-60px)}}
+@keyframes grow{from{transform:scaleY(0)}}
+.in{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.rail{scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start}
+.plane{transform:rotateX(24deg) rotateY(-14deg) translateZ(-40px);transition:transform .6s cubic-bezier(.2,.7,.2,1);animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}
+.card:hover .plane{transform:rotateX(10deg) rotateY(-4deg) translateZ(0)}
+.card:hover .arrow{transform:translateX(4px)}.arrow{transition:transform .3s}
+.btn{transition:background .2s,transform .2s}.btn:hover{background:var(--surfH);transform:translateY(-2px)}
+@supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}.line{animation:grow linear both;transform-origin:top;animation-timeline:view();animation-range:entry 10% cover 60%}}
+@container page (max-width: 700px){.col{padding-left:20px!important;padding-right:20px!important}.navtext{display:none}.hideS{display:none!important}.stackS{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}.typew{white-space:normal!important;width:auto!important;animation:none!important}.gutter{padding-left:20px!important;padding-right:20px!important;scroll-padding-left:20px}.cardw{width:84cqi!important}.codeframe{aspect-ratio:auto!important;display:flex;flex-direction:column;border-radius:16px!important}.cimg{position:relative!important;inset:auto!important;height:180px!important;flex:none}.win{position:relative!important;inset:auto!important;width:100%!important;border-radius:0!important;border:0!important;border-top:1px solid #333!important;box-shadow:none!important}.code{font-size:11px!important;overflow-x:auto!important;scrollbar-width:none}.code::-webkit-scrollbar{display:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* Ajouts du site */
+:root{--bg:#FFFFFF}
+body{background:#FFFFFF}
+[hidden].modal{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.navlink{padding:7px 14px;border-radius:999px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:background .25s,color .25s}
+.navlink:hover{color:var(--text)}
+.navlink.is-active{background:var(--olive);color:#F5F1EB}
+.navlink.is-active:hover{color:#F5F1EB}
+.navicon{display:none}
+@container page (max-width: 700px){.navlink.navtext{display:none}}
+.navlink.is-active .navicon{display:block}
+.navlink:focus-visible,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section[id]{scroll-margin-top:72px}
+body.modal-open{overflow:hidden}
+.modal{overscroll-behavior:contain}
