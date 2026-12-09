@@ -1,5 +1,5 @@
 /* Portfolio de Mouhammad Diallo */
-html{scroll-behavior:smooth}body{margin:0}html,body{overflow-x:hidden;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}*{scrollbar-width:none}*::-webkit-scrollbar{display:none}a{color:inherit}a:hover{color:var(--accent)}.ptitle:hover{color:var(--accent)}.ptitle:focus-visible,.more:focus-visible,.xbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.more:hover{border-color:var(--accent)!important;color:var(--accent)!important}.codeframe img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.codeframe:hover img{transform:scale(1.03)}@keyframes fadeIn{from{opacity:0}}@keyframes sheet{from{opacity:0;transform:translateY(24px)}}.fiche li{margin:0 0 6px}
+html{scroll-behavior:smooth}body{margin:0}html,body{overflow-x:clip;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}*{scrollbar-width:none}*::-webkit-scrollbar{display:none}a{color:inherit}a:hover{color:var(--accent)}.ptitle:hover{color:var(--accent)}.ptitle:focus-visible,.more:focus-visible,.xbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.more:hover{border-color:var(--accent)!important;color:var(--accent)!important}.codeframe img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.codeframe:hover img{transform:scale(1.03)}@keyframes fadeIn{from{opacity:0}}@keyframes sheet{from{opacity:0;transform:translateY(24px)}}.fiche li{margin:0 0 6px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
@@ -19,14 +19,14 @@ html{scroll-behavior:smooth}body{margin:0}html,body{overflow-x:hidden;scrollbar-
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 /* Ajouts du site */
-:root{--bg:#FFFFFF}
-body{background:#FFFFFF}
+:root{--bg:#E8E9EB}
+body{background:#E8E9EB}
 [hidden].modal{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .navlink{padding:7px 14px;border-radius:999px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:background .25s,color .25s}
 .navlink:hover{color:var(--text)}
-.navlink.is-active{background:var(--olive);color:#F5F1EB}
-.navlink.is-active:hover{color:#F5F1EB}
+.navlink.is-active{background:var(--olive);color:#E8E9EB}
+.navlink.is-active:hover{color:#f09d51}
 .navicon{display:none}
 @container page (max-width: 700px){.navlink.navtext{display:none}}
 .navlink.is-active .navicon{display:block}
@@ -34,3 +34,84 @@ body{background:#FFFFFF}
 section[id]{scroll-margin-top:72px}
 body.modal-open{overflow:hidden}
 .modal{overscroll-behavior:contain}
+/* Noir & blanc : images en niveaux de gris, la couleur revient au survol */
+@media (hover:hover){.codeframe .cimg{filter:grayscale(1) brightness(.78)!important;transition:filter .5s,transform .5s cubic-bezier(.2,.7,.2,1)}.codeframe:hover .cimg,.codeframe:focus-within .cimg{filter:grayscale(0) brightness(.85)!important}}
+::selection{background:#f06543;color:#313638}
+
+/* ---------- Visuels de Formation et Engagements ---------- */
+/* État de départ seulement si le JS tourne (classe .anim sur <html>) et sans réduction des animations */
+.affiche-logo{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .35s}
+.affiche-logo:hover{transform:translateY(-3px) rotate(-4deg);border-color:#f06543!important;box-shadow:0 10px 24px rgba(240,101,67,.25)}
+.anim .affiche-logo:not(.vu){opacity:0;transform:scale(.55) rotate(-12deg)}
+.anim .affiche-logo.vu{animation:pop .75s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:none}}
+
+.affiche-photo img{filter:brightness(.9);transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+.affiche-photo:hover img{transform:scale(1.04)}
+.anim .affiche-photo:not(.vu){clip-path:inset(0 0 100% 0 round 14px)}
+.anim .affiche-photo:not(.vu) img{transform:scale(1.18);filter:grayscale(1)}
+.anim .affiche-photo.vu{animation:devoile 1s cubic-bezier(.7,0,.2,1) backwards}
+.anim .affiche-photo.vu img{animation:net 1.6s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes devoile{from{clip-path:inset(0 0 100% 0 round 14px)}to{clip-path:inset(0 0 0 0 round 14px)}}
+@keyframes net{from{transform:scale(1.18);filter:grayscale(1) brightness(.85)}to{transform:scale(1);filter:grayscale(0) brightness(.9)}}
+@media (prefers-reduced-motion: reduce){.affiche-logo,.affiche-photo img{transition:none}.affiche-logo:hover,.affiche-photo:hover img{transform:none}}
+
+/* ---------- Certifications : vitrine fixe ---------- */
+.certs-section{padding:0 24px;display:flex;justify-content:center}
+.certs-wrap{width:100%;max-width:960px;display:flex;flex-direction:column;gap:24px}
+.certs-title{margin:0;font-size:clamp(28px,4cqi,40px);line-height:1.1;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+.certs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cert{display:flex;flex-direction:column;border:1px solid var(--bord);border-radius:20px;overflow:hidden;background:var(--bg);transition:border-color .25s,box-shadow .35s}
+.cert:hover{border-color:#f06543;box-shadow:0 18px 40px rgba(49,54,56,.12)}
+/* Le certificat est posé sur un fond noir, entier et légèrement incliné, comme un document encadré */
+.cert-cadre{background:#313638;padding:clamp(20px,4cqi,36px);display:flex;justify-content:center}
+.cert-cadre img{display:block;width:100%;aspect-ratio:1.414;object-fit:contain;background:#fff;border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.45);transform:rotate(-1.5deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cert:nth-child(2) .cert-cadre img{transform:rotate(1.5deg)}
+.cert:hover .cert-cadre img{transform:rotate(0) scale(1.03)}
+.cert-infos{padding:20px 22px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cert-date{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent)}
+.cert h3{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.cert p{margin:0;font-size:15px;line-height:22px;color:var(--muted)}
+.cert-lien{align-self:flex-start;margin-top:12px;padding:8px 14px;border-radius:999px;background:#313638;color:#e8e9eb;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
+.cert-lien:hover{background:#f06543;color:#313638}
+@container page (max-width: 700px){.certs-section{padding:0 20px}.certs-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.cert-cadre img,.cert:nth-child(2) .cert-cadre img,.cert:hover .cert-cadre img{transform:none;transition:none}}
+
+/* ---------- Formation et Compétences : un chapitre plein écran par élément ---------- */
+.chapitres{display:flex;flex-direction:column}
+/* Deux bandes pleine largeur qui se suivent se touchent (pas d’espace de 64 px entre elles) */
+#projets+.chapitres{margin-top:-64px}
+.chapitres-titre{margin:0 0 16px;font-size:clamp(28px,4cqi,40px);line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.chapitre{--accent:#a93a1c;position:relative;display:flex;align-items:center;justify-content:center;min-height:100svh;background:#e0dfd5;color:var(--text)}
+.chapitre--sombre{--text:#e8e9eb;--muted:#b9bcbe;--accent:#f09d51;--bord:#4a5053;background:#313638}
+.chapitre-contenu{width:100%;max-width:1008px;display:flex;flex-direction:column;gap:24px;padding:clamp(56px,8cqi,120px) 24px;box-sizing:border-box}
+.chapitre-index,.chapitre-date{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;color:var(--accent)}
+.chapitre h3{margin:0;max-width:16ch;font-size:clamp(36px,7cqi,88px);line-height:1.04;font-weight:600;letter-spacing:-.03em}
+.chapitre h3::after{content:"";display:block;width:56px;height:4px;margin-top:20px;background:#f06543;transform-origin:left}
+.chapitre-logos{display:flex;flex-wrap:wrap;gap:8px;color:var(--accent)}
+.skill-logo{width:44px;height:44px;border-radius:11px;background:#fff;border:1px solid var(--bord);display:flex;align-items:center;justify-content:center}
+.chapitre-liste{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;font-size:17px;line-height:27px;color:var(--muted)}
+.chapitre-liste li{position:relative;padding-left:20px}
+.chapitre-liste li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:1px;background:#f06543}
+.chapitre--sombre .chapitre-liste li::before{background:#f09d51}
+.chapitre-ecole{display:flex;align-items:center;gap:14px;font-size:17px;line-height:24px}
+.chapitre-ecole-logo{width:64px;height:64px;flex:none;border-radius:14px;background:#fff;border:1px solid var(--bord);display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box}
+.chapitre-ecole-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.chapitre-texte{margin:0;max-width:40ch;font-size:clamp(18px,2cqi,22px);line-height:1.5;color:var(--muted)}
+
+/* Animations au défilement (seulement si le JS tourne et sans réduction des animations) */
+.anim .chapitre-contenu>*,.anim .chapitre-liste li{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .chapitre:not(.vu) .chapitre-contenu>*,.anim .chapitre:not(.vu) .chapitre-liste li{opacity:0;transform:translateY(26px)}
+.anim .chapitre.vu .chapitre-contenu>:nth-child(1){transition-delay:.05s}
+.anim .chapitre.vu .chapitre-contenu>:nth-child(2){transition-delay:.15s}
+.anim .chapitre.vu .chapitre-contenu>:nth-child(3){transition-delay:.25s}
+.anim .chapitre.vu .chapitre-contenu>:nth-child(4){transition-delay:.35s}
+.anim .chapitre.vu .chapitre-contenu>:nth-child(5){transition-delay:.45s}
+.anim .chapitre.vu .chapitre-liste li{transition-delay:calc(.45s + var(--i, 0) * .09s)}
+.anim .chapitre h3::after{transition:transform .8s cubic-bezier(.2,.7,.2,1) .35s}
+.anim .chapitre:not(.vu) h3::after{transform:scaleX(0)}
+@container page (max-width: 700px){
+  .chapitre{min-height:auto}
+  .chapitre-contenu{padding:64px 20px}
+  .chapitre-liste{grid-template-columns:1fr}
+}
