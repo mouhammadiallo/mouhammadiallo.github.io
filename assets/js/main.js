@@ -80,10 +80,15 @@
         var t = document.getElementById(id);
         if (!t) return;
         e.preventDefault();
-        lenis.scroll(t, { offset: -64, duration: 1.2 });
+        lenis.scrollTo(t, { duration: 1.2 });
         history.replaceState(null, '', '#' + id);
       });
     });
+    /* Arrivée depuis une page projet (index.html#section) : se placer sous l'en-tête une fois la page prête. */
+    if (location.hash.length > 1) {
+      var cible = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (cible) window.addEventListener('load', function () { setTimeout(function () { ScrollTrigger.refresh(); lenis.scrollTo(cible, { immediate: true }); }, 60); });
+    }
   }
 
   /* ---------- Barre de progression et en-tête ---------- */
