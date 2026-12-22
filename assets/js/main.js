@@ -161,7 +161,7 @@
   var tm = $('.has-thread'), thread = tm && $('.thread', tm);
   if (thread) {
     var NS = 'http://www.w3.org/2000/svg', bg = $('.thread__bg', thread), fill = $('.thread__fill', thread), pkt = $('.thread__pkt', thread);
-    var COL = { 'a-propos': 'var(--signal)', competences: 'var(--amber)', projets: 'var(--ok)', parcours: 'var(--violet)' };
+    var COL = { 'a-propos': 'var(--signal)', competences: 'var(--amber)', projets: 'var(--ok)', formation: 'var(--violet)', certifications: 'var(--signal)', engagements: 'var(--amber)' };
     var marks = [], X = 0, Y0 = 0, Y1 = 0;
     var update = function () {
       var mr = tm.getBoundingClientRect(), y = Math.max(Y0, Math.min(Y1, innerHeight * .55 - mr.top));
@@ -204,6 +204,27 @@
     hops.forEach(function (h) {
       ScrollTrigger.create({ trigger: h, start: 'top 72%', onEnter: function () { h.classList.add('is-on'); }, onLeaveBack: function () { h.classList.remove('is-on'); } });
       gsap.from(h, { x: 16, opacity: 0, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
+    });
+  });
+
+
+  /* ---------- Pied de page : les lettres du nom montent, puis ondulent ---------- */
+  $$('.foot__word').forEach(function (w) {
+    var l = $$('span', w);
+    gsap.from(l, { yPercent: 110, duration: 1, stagger: .035, ease: 'expo.out', scrollTrigger: { trigger: w, start: 'top 98%' } });
+    gsap.to(l, { y: -6, duration: 1.6, ease: 'sine.inOut', stagger: { each: .09, repeat: -1, yoyo: true }, delay: 1.2 });
+  });
+  $$('.foot__id, .foot__col').forEach(function (c, i) { gsap.from(c, { y: 20, opacity: 0, duration: .7, delay: i * .08, ease: 'power3.out', scrollTrigger: { trigger: '.foot__grid', start: 'top 92%' } }); });
+  $$('.edu__logo').forEach(function (lg) { gsap.from(lg, { scale: .5, rotate: -25, duration: .8, ease: 'back.out(2)', scrollTrigger: { trigger: lg, start: 'top 85%' } }); });
+  $$('.eng__top .logo').forEach(function (lg) { gsap.from(lg, { scale: 0, rotate: 30, duration: .7, ease: 'back.out(2.4)', scrollTrigger: { trigger: lg, start: 'top 88%' } }); });
+
+  /* ---------- Copier l'adresse mail ---------- */
+  $$('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var ok = $('.copy__ok', b), txt = b.getAttribute('data-copy');
+      var done = function () { ok.textContent = 'Copiée'; }, fail = function () { ok.textContent = 'Copie impossible'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, fail); else fail();
+      setTimeout(function () { ok.textContent = ''; }, 2000);
     });
   });
 
