@@ -109,7 +109,7 @@
       .to([edges[0], edges[2], edges[3]], { stroke: 'var(--signal)', duration: .3, stagger: .15 })
       .to([nodes[0], nodes[1], nodes[3]].map(function (n) { return n.querySelector('circle'); }), { fill: 'var(--signal-soft)', stroke: 'var(--signal)', duration: .3, stagger: .15 }, '<')
       .to({}, { duration: 1.4 })
-      .to([nodes[0], nodes[1], nodes[3]].map(function (n) { return n.querySelector('circle'); }), { fill: '#fff', stroke: 'var(--ink)', duration: .3 })
+      .to([nodes[0], nodes[1], nodes[3]].map(function (n) { return n.querySelector('circle'); }), { fill: 'var(--bg)', stroke: 'var(--ink)', duration: .3 })
       .to(nodes.concat(edges, qy), { opacity: 0, duration: .4 }, '<');
     return tl;
   };
@@ -161,7 +161,7 @@
   B['communication-unifiee'] = function (svg) {
     var pkt = q(svg, 'pkt'), msg = q(svg, 'msg'), rings = q(svg, 'rings').children, callee = q(svg, 'callee').querySelector('rect');
     var tl = gsap.timeline({ repeat: -1, repeatDelay: .6 });
-    tl.set(pkt, { attr: { cx: 74 }, opacity: 1, fill: 'var(--signal)' }).set(callee, { stroke: 'var(--ink)', fill: '#fff' })
+    tl.set(pkt, { attr: { cx: 74 }, opacity: 1, fill: 'var(--signal)' }).set(callee, { stroke: 'var(--ink)', fill: 'var(--bg)' })
       .call(function () { msg.textContent = 'INVITE'; msg.setAttribute('class', 't-sig'); })
       .fromTo(msg, { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: .25 })
       .to(pkt, { attr: { cx: 246 }, duration: 1.2, ease: 'none' })
@@ -216,7 +216,7 @@
         .to(b, { fill: 'var(--signal-soft)', stroke: 'var(--signal)', duration: .2 })
         .to(dot, { opacity: 1, duration: .3 })
         .call(function () { out.textContent = 'case ' + r[1] + ' → ' + r[2] + (n > 1 ? ' (chaînage)' : ''); })
-        .to(b, { fill: '#fff', stroke: 'var(--line)', duration: .4, clearProps: 'fill,stroke' }, '+=.5');
+        .to(b, { fill: 'var(--bg)', stroke: 'var(--line)', duration: .4, clearProps: 'fill,stroke' }, '+=.5');
     });
     tl.to(chain.children, { opacity: 0, duration: .4 }, '+=.8').call(function () { out.textContent = ''; });
     return tl;

@@ -12,6 +12,30 @@
   function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
   function show() { $$('[data-split],[data-fade],[data-reveal],[data-lines],[data-words]').forEach(function (n) { n.style.visibility = 'visible'; }); }
 
+
+  /* ---------- Heure de Dakar dans la barre du haut ---------- */
+  var clocks = $$('[data-clock]');
+  if (clocks.length) {
+    var fmt = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Dakar' });
+    var tick = function () { var t = fmt.format(new Date()); clocks.forEach(function (c) { c.textContent = t; }); };
+    tick(); setInterval(tick, 15000);
+  }
+
+  /* ---------- Thème sombre ou clair (mémorisé) ---------- */
+  $$('[data-theme-toggle]').forEach(function (b) {
+    var label = function () { b.setAttribute('aria-label', root.dataset.theme === 'clair' ? 'Passer en thème sombre' : 'Passer en thème clair'); };
+    label();
+    b.addEventListener('click', function () {
+      var next = root.dataset.theme === 'clair' ? 'sombre' : 'clair';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', next === 'clair' ? '#fafafa' : '#0a0a0a');
+      label();
+    });
+  });
+  if (root.dataset.theme === 'clair') { var m0 = document.querySelector('meta[name="theme-color"]'); if (m0) m0.setAttribute('content', '#fafafa'); }
+
   /* ---------- Menu mobile (fonctionne même sans GSAP) ---------- */
   var sheet = $('.sheet'), openBtn = $('.header .menu-btn'), lenis = null;
   function setMenu(open) {
